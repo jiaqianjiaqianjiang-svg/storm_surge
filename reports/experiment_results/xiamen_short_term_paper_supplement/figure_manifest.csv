@@ -1,0 +1,13 @@
+figure,source,output,status,missing,script
+frozen,audit/frozen.csv,figures/frozen.png,generated,,src.short_term_forecast.journal_figures.paper
+frozen,audit/frozen.csv,figures/frozen.pdf,generated,,src.short_term_forecast.journal_figures.paper
+archive_acf,audit/tide_residual_diagnostic/archived_acf.csv,figures/archive_acf.png,generated,,src.short_term_forecast.journal_figures.paper
+archive_acf,audit/tide_residual_diagnostic/archived_acf.csv,figures/archive_acf.pdf,generated,,src.short_term_forecast.journal_figures.paper
+acf,audit/tide_residual_diagnostic/acf.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+psd,audit/tide_residual_diagnostic/psd.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+rollout,rolling_ablation/rollout_ablation_metrics.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+strategy,direct_mimo/metrics.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+seeds,multi_seed/summary.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+bootstrap,bootstrap/bootstrap_results.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+positive,positive_extremes/metrics.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper
+events,positive_extremes/event_series.csv,,pending,missing source CSV,src.short_term_forecast.journal_figures.paper

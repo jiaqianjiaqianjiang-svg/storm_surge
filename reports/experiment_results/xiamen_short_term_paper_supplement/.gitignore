@@ -1,0 +1,8 @@
+**/*.pth
+**/*.npy
+**/*.npz
+**/*predictions*.csv
+**/*.tmp
+**/*.tiff
+smoke/
+**/last.pt
