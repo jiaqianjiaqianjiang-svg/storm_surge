@@ -1,5 +1,7 @@
 # Xiamen single-station supplement
 
+For the offline laboratory workflow, see [实验室运行.md](实验室运行.md). The single-command launcher runs tests, training, validation locking, historical evaluation and packaging under the ignored lab/ directory.
+
 Known-future-ERA5 historical hindcasts. Work from the repository root in PowerShell with the project's Python environment, including pytest and SciPy. Use trusted local checkpoints only.
 
 ## Before training

@@ -162,3 +162,34 @@ def test_psd_and_figures(tmp_path):
     assert (tmp_path / "figures/strategy.pdf").exists()
     assert list((tmp_path / "figures").glob("event*.png"))
     assert (tmp_path / "figures/bootstrap.png").exists()
+
+
+def test_lab_pipeline(tmp_path):
+    import json
+    import zipfile
+    import run_paper as lab
+
+    rng = np.random.default_rng(42)
+    t = np.concatenate(
+        [
+            pd.date_range(str(year), periods=200, freq="h").values
+            for year in [1995, 1996, 1997]
+        ]
+    )
+    np.save(tmp_path / "time.npy", t)
+    np.save(tmp_path / "surge.npy", rng.normal(size=len(t)).astype("f"))
+    np.save(tmp_path / "atmosphere.npy", rng.normal(size=(len(t), 3, 8, 8)).astype("f"))
+    lab.matrix(tmp_path, tmp_path, "cpu", smoke=True)
+    root = tmp_path / "smoke"
+    assert json.loads((root / "selection.json").read_text())["validation_year"] == 1996
+    with zipfile.ZipFile(root / "xiamen_results.zip") as z:
+        assert "multi_seed/summary.csv" in z.namelist()
+        assert "figures/bootstrap.pdf" in z.namelist()
+        assert not any(
+            "prediction" in f or f.endswith((".pt", ".pth", ".npy", ".log"))
+            for f in z.namelist()
+        )
+    with pytest.raises(ValueError):
+        lab.lock_selection(root, lab.SEEDS)
+    with pytest.raises(FileNotFoundError):
+        lab.preflight(tmp_path)

@@ -22,7 +22,7 @@ The archived 1997 ACF rebounds between 6 and 12 h. See audit/tide_residual_diagn
 
 ## Implemented and smoke-tested
 
-All 38 Xiamen tests passed, including ten new cases. CPU synthetic tests exercised all five models, epoch continuation, validation without 1997, recursive feedback, simultaneous 72-output prediction, per-origin exports, paired bootstrap, gap handling, extreme masks, event separation, spectral recovery and journal rendering. Ruff passed on the six new Python files. Synthetic results are temporary test fixtures.
+All 39 Xiamen tests passed, including eleven new cases. CPU synthetic tests exercised all five models, epoch continuation, validation without 1997, recursive feedback, simultaneous 72-output prediction, per-origin exports, paired bootstrap, gap handling, extreme masks, event separation, spectral recovery and journal rendering. The laboratory launcher was tested with a single synthetic seed through the validation lock and ZIP export. The local CUDA check stopped on missing prepared inputs as expected. Synthetic results are temporary test fixtures. See [实验室运行.md](实验室运行.md) for offline execution.
 
 ## Implemented but not run on formal inputs
 

@@ -150,9 +150,12 @@ def run(args, name, seed, arrays, device):
     if not all(map(len, origins)):
         raise ValueError("No continuous training or validation samples")
     if roll:
-        emb = precompute_hourly_embeddings(
-            model, w, np.flatnonzero(valid), cfg, device, 512, amp
-        )
+        positions = np.flatnonzero(valid)
+        if args.smoke:
+            positions = np.unique(
+                np.concatenate(origins)[:, None] + np.arange(-24, steps - 1)
+            )
+        emb = precompute_hourly_embeddings(model, w, positions, cfg, device, 512, amp)
         z = scalers["surge"]
         sets = [
             TemporalRolloutDataset(i, emb, y, z.mean.item(), z.scale.item(), 24, steps)
@@ -303,7 +306,7 @@ def predict(model, arrays, out, device, name, batch, epoch):
         pd.DataFrame(rows).to_csv(dest / "metrics.csv", index=False)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["train", "validate", "evaluate"])
     p.add_argument("--data-dir", type=Path, default=DATA)
@@ -324,7 +327,7 @@ def main():
     p.add_argument("--batch-size", type=int)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--smoke", action="store_true")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if len(set(args.seed)) != len(args.seed) or (
         args.epochs is not None and args.epochs < 1
     ):
